@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: radar-clima-ofertas
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: radar-clima-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
