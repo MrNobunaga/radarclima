@@ -1,0 +1,31 @@
+
+name: Extrair projeto Radar Clima
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Extrair ZIP
+        run: |
+          unzip -o Radar_Clima_Projeto_Completo_v4.zip -d /tmp/radar
+          cp -R /tmp/radar/Radar_Clima_Projeto_Completo_v4/. .
+          rm -f Radar_Clima_Projeto_Completo_v4.zip
+
+      - name: Salvar arquivos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extrai projeto Radar Clima"
+            git push
+          fi
